@@ -29,15 +29,15 @@ public class ManejadorJugadores {
         return jugadores.containsKey(normalizarNick(nickname));
     }
 
-    public Jugador getJugador(String nickname) {
-        return jugadores.get(normalizarNick(nickname));
-    }
-
     public static ManejadorJugadores getInstancia() {
         if (instancia == null) {
             instancia = new ManejadorJugadores();
         }
         return instancia;
+    }
+
+    public Jugador getJugador(String nickname) {
+        return jugadores.get(normalizarNick(nickname));
     }
 
     public void altaJugador(String nickname, EnumPosiciones posPreferida) {

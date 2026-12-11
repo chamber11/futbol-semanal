@@ -54,7 +54,6 @@ public class ManejadorJugadoresTest {
         assertThrows(NicknameInvalidoException.class, () -> manejadorJugadores.altaJugador("   ", EnumPosiciones.DEFENSA));
         assertThrows(NicknameInvalidoException.class, () -> manejadorJugadores.altaJugador("c", EnumPosiciones.DEFENSA));
         assertThrows(NicknameInvalidoException.class, () -> manejadorJugadores.altaJugador("ch", EnumPosiciones.DEFENSA));
-
     }
 
 }
