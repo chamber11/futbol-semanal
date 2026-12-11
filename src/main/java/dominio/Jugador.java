@@ -2,14 +2,20 @@ package dominio;
 
 public class Jugador {
     private String nickname;
-    private enumPosiciones posPreferida;
+    private EnumPosiciones posPreferida;
     private float media;
+
+    Jugador(String nickname, EnumPosiciones posPreferida) {
+        this.nickname = nickname;
+        this.posPreferida = posPreferida;
+        this.media = 5;
+    }
 
     public String getNickname() {
         return this.nickname;
     }
 
-    public enumPosiciones getPosPreferida() {
+    public EnumPosiciones getPosPreferida() {
         return this.posPreferida;
     }
 
@@ -17,16 +23,5 @@ public class Jugador {
         return media;
     }
 
-    public void setMedia(float media) {
-        this.media = media;
-    }
-
-    public void setNickname(String nickname) {
-        this.nickname = nickname;
-    }
-
-    public void setPosPreferida(enumPosiciones posPreferida) {
-        this.posPreferida = posPreferida;
-    }
 }
 
