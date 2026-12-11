@@ -15,9 +15,20 @@ public class ManejadorJugadores {
         jugadores = new HashMap<>();
     }
 
-    private boolean existeUsuario(String nickname) {
+    // SOLO PARA TESTING.
+    static ManejadorJugadores resetManejador() {
+        instancia = null;
+        return getInstancia();
+    }
+
+    private boolean existeJugador(String nickname) {
         String lowerNickname = nickname.toLowerCase().strip();
         return jugadores.containsKey(lowerNickname);
+    }
+
+    public Jugador getJugador(String nickname) {
+        String lowerNickname = nickname.toLowerCase().strip();
+        return jugadores.get(lowerNickname);
     }
 
     public static ManejadorJugadores getInstancia() {
@@ -27,8 +38,8 @@ public class ManejadorJugadores {
         return instancia;
     }
 
-    public void altaUsuario(String nickname, EnumPosiciones posPreferida) throws NicknameRepetidoException {
-        if (existeUsuario(nickname)) {
+    public void altaJugador(String nickname, EnumPosiciones posPreferida) throws NicknameRepetidoException {
+        if (existeJugador(nickname)) {
             throw new NicknameRepetidoException("El jugador ya existe en el sistema.");
         }
         else {
