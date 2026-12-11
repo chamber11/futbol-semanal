@@ -1,11 +1,13 @@
-package dominio;
+package dominio.clases;
+
+import dominio.enums.EnumPosiciones;
 
 public class Jugador {
     private String nickname;
     private EnumPosiciones posPreferida;
     private float media;
 
-    Jugador(String nickname, EnumPosiciones posPreferida) {
+    public Jugador(String nickname, EnumPosiciones posPreferida) {
         this.nickname = nickname;
         this.posPreferida = posPreferida;
         this.media = 5;

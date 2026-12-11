@@ -1,4 +1,7 @@
-package dominio;
+package dominio.clases;
+
+import dominio.enums.EnumTipoPartido;
+import dominio.enums.EnumEstadoPartido;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -15,7 +18,7 @@ public class Partido {
     private Equipo equipo1;
     private Equipo equipo2;
 
-    Partido(String id, LocalDateTime fechaHora, String nombreCancha,
+    public Partido(String id, LocalDateTime fechaHora, String nombreCancha,
                    String dirCancha, EnumTipoPartido tipo) {
         this.id = id;
         this.fechaHora = fechaHora;
@@ -64,18 +67,18 @@ public class Partido {
         return equipo2;
     }
 
-    public enumEstadoPartido getEstado() {
+    public EnumEstadoPartido getEstado() {
         LocalDateTime fechaHoraFinal = this.fechaHora.plusHours(1);
         LocalDateTime fechaHoraInicial = this.fechaHora;
         LocalDateTime fechaHoraActual = LocalDateTime.now();
         if (fechaHoraActual.isBefore(fechaHoraInicial)) {
-            return enumEstadoPartido.PENDIENTE;
+            return EnumEstadoPartido.PENDIENTE;
         }
         else if (fechaHoraActual.isBefore(fechaHoraFinal)) {
-            return enumEstadoPartido.EN_CURSO;
+            return EnumEstadoPartido.EN_CURSO;
         }
         else {
-            return enumEstadoPartido.FINALIZADO;
+            return EnumEstadoPartido.FINALIZADO;
         }
     }
 }

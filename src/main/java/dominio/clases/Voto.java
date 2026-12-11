@@ -1,4 +1,4 @@
-package dominio;
+package dominio.clases;
 
 public class Voto {
     private Jugador jugadorVotante;
@@ -6,7 +6,7 @@ public class Voto {
     private Partido partidoAsociado;
     private int valorVoto;
 
-    Voto(Jugador jugadorVotante, Jugador jugadorVotado, Partido partidoAsociado, int valorVoto) {
+    public Voto(Jugador jugadorVotante, Jugador jugadorVotado, Partido partidoAsociado, int valorVoto) {
         this.jugadorVotante = jugadorVotante;
         this.jugadorVotado = jugadorVotado;
         this.partidoAsociado = partidoAsociado;
