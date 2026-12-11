@@ -3,10 +3,10 @@
 - El id en Partido es único.
 
 ## Restricciones dominio:
-- Voto y media estan entre 1 y 10.
+- Voto y media están entre 1 y 10.
 
 ## Restricciones negocio:
-- Inicialmente cada jugador inicia con 5 de media.
+- De inicio, cada jugador tiene 5 de media.
 - Si el tipo de partido es fútbol 5, el equipo tiene a lo sumo 5 jugadores.
 - Cada partido dura 1 hora.
 - Cada jugador puede anotarse a un partido únicamente si este está en estado 'Pendiente' y quedan cupos libres.

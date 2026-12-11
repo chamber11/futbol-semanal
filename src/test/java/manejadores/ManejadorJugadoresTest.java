@@ -49,7 +49,12 @@ public class ManejadorJugadoresTest {
 
     @Test
     void jugadorConCaracteresInvalidos() {
-        assertThrows(NicknameInvalidoException.class, () -> manejadorJugadores.altaJugador("_", EnumPosiciones.MEDIOCAMPO));
         assertThrows(NicknameInvalidoException.class, () -> manejadorJugadores.altaJugador(" ch AMBER", EnumPosiciones.DEFENSA));
+        assertThrows(NicknameInvalidoException.class, () -> manejadorJugadores.altaJugador("  c", EnumPosiciones.DEFENSA));
+        assertThrows(NicknameInvalidoException.class, () -> manejadorJugadores.altaJugador("   ", EnumPosiciones.DEFENSA));
+        assertThrows(NicknameInvalidoException.class, () -> manejadorJugadores.altaJugador("c", EnumPosiciones.DEFENSA));
+        assertThrows(NicknameInvalidoException.class, () -> manejadorJugadores.altaJugador("ch", EnumPosiciones.DEFENSA));
+
     }
+
 }

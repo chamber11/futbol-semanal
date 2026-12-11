@@ -1,5 +1,5 @@
 package dominio.enums;
 
 public enum EnumPosiciones {
-    DELANTERO, MEDIOCAMPO, DEFENSA
+    DELANTERO, MEDIOCAMPO, DEFENSA, ARQUERO
 }

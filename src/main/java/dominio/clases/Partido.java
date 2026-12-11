@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Partido {
-    private String id;
+    private int id;
     private LocalDateTime fechaHora;
     private String nombreCancha;
     private String dirCancha;
@@ -18,7 +18,7 @@ public class Partido {
     private Equipo equipo1;
     private Equipo equipo2;
 
-    public Partido(String id, LocalDateTime fechaHora, String nombreCancha,
+    public Partido(int id, LocalDateTime fechaHora, String nombreCancha,
                    String dirCancha, EnumTipoPartido tipo) {
         this.id = id;
         this.fechaHora = fechaHora;
@@ -31,7 +31,7 @@ public class Partido {
         this.equipo2 = new Equipo(this);
     }
 
-    public String getId() {
+    public int getId() {
         return id;
     }
 

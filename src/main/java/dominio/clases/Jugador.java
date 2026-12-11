@@ -1,16 +1,35 @@
 package dominio.clases;
 
 import dominio.enums.EnumPosiciones;
+import excepciones.NicknameInvalidoException;
 
 public class Jugador {
     private String nickname;
     private EnumPosiciones posPreferida;
     private float media;
 
-    public Jugador(String nickname, EnumPosiciones posPreferida) {
-        this.nickname = nickname;
-        this.posPreferida = posPreferida;
-        this.media = 5;
+    private boolean nicknameValido(String nickname) {
+        String lowerNickname = nickname.toLowerCase();
+        return lowerNickname.matches("[a-zA-Z0-9]{3,20}");
+    }
+
+    public Jugador(String nickname, EnumPosiciones posPreferida) throws NicknameInvalidoException {
+        if (nicknameValido(nickname)) {
+            this.nickname = nickname;
+            this.posPreferida = posPreferida;
+            this.media = 5;
+        }
+        else {
+            if (nickname.length() < 3) {
+                throw new NicknameInvalidoException("El nickname tiene que tener al menos tres caracteres.");
+            }
+            else if (nickname.length() > 20) {
+                throw new NicknameInvalidoException("El nickname es muy largo.");
+            }
+            else {
+                throw new NicknameInvalidoException("El nickname tiene caracteres inválidos.");
+            }
+        }
     }
 
     public String getNickname() {

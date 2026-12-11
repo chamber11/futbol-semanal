@@ -2,8 +2,6 @@ package manejadores;
 
 import dominio.clases.Jugador;
 import dominio.enums.EnumPosiciones;
-import excepciones.NicknameCortoException;
-import excepciones.NicknameInvalidoException;
 import excepciones.NicknameRepetidoException;
 
 import java.util.HashMap;
@@ -23,22 +21,16 @@ public class ManejadorJugadores {
         return getInstancia();
     }
 
-    private boolean existeJugador(String nickname) {
-        String lowerNickname = nickname.toLowerCase().strip();
-        return jugadores.containsKey(lowerNickname);
+    private String normalizarNick(String nickname) {
+        return nickname.toLowerCase().strip();
     }
 
-    private boolean nombreValido(String nickname) {
-        String lowerNickname = nickname.toLowerCase();
-        if (lowerNickname.matches("[a-zA-Z0-9]{3,20}")) {
-            return true;
-        }
-        return false;
+    private boolean existeJugador(String nickname) {
+        return jugadores.containsKey(normalizarNick(nickname));
     }
 
     public Jugador getJugador(String nickname) {
-        String lowerNickname = nickname.toLowerCase().strip();
-        return jugadores.get(lowerNickname);
+        return jugadores.get(normalizarNick(nickname));
     }
 
     public static ManejadorJugadores getInstancia() {
@@ -51,12 +43,6 @@ public class ManejadorJugadores {
     public void altaJugador(String nickname, EnumPosiciones posPreferida) {
         if (existeJugador(nickname)) {
             throw new NicknameRepetidoException("El jugador ya existe en el sistema.");
-        }
-        else if (nickname.length() < 3) {
-            throw new NicknameCortoException("El nickname tiene que tener tres caracteres.");
-        }
-        else if (!nombreValido(nickname)) {
-            throw new NicknameInvalidoException("El nickname tiene caracteres inválidos.");
         }
         else {
             Jugador nuevoJugador = new Jugador(nickname.strip(), posPreferida);
