@@ -1,5 +1,6 @@
 package manejadores;
 
+import dominio.clases.Cancha;
 import dominio.clases.Partido;
 import dominio.enums.EnumTipoPartido;
 
@@ -22,9 +23,8 @@ public class ManejadorPartidos {
         return instancia;
     }
 
-    public void altaPartido(LocalDateTime fechaHora, String nombreCancha,
-                            String dirCancha, EnumTipoPartido tipo) {
-        Partido nuevoPartido = new Partido(ultimoPartidoId, fechaHora, nombreCancha, dirCancha, tipo);
+    public void altaPartido(LocalDateTime fechaHora, Cancha cancha, EnumTipoPartido tipo) {
+        Partido nuevoPartido = new Partido(ultimoPartidoId, fechaHora, cancha, tipo);
         partidos.put(ultimoPartidoId, nuevoPartido);
         ++ultimoPartidoId;
     }

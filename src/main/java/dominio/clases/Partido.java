@@ -10,16 +10,22 @@ import java.util.List;
 public class Partido {
     private int id;
     private LocalDateTime fechaHora;
-    private String nombreCancha;
-    private String dirCancha;
+    private Cancha canchaAsociada;
     private EnumTipoPartido tipo;
     private boolean mediasActualizadas;
     private List<Voto> votosPartido;
     private Equipo equipo1;
     private Equipo equipo2;
 
-    public Partido(int id, LocalDateTime fechaHora, String nombreCancha,
-                   String dirCancha, EnumTipoPartido tipo) {
+    public Partido(int id, LocalDateTime fechaHora, Cancha cancha, EnumTipoPartido tipo) {
+        this.id = id;
+        this.fechaHora = fechaHora;
+        this.canchaAsociada = cancha;
+        this.tipo = tipo;
+        this.mediasActualizadas = false;
+        this.votosPartido = new ArrayList<>();
+        this.equipo1 = new Equipo(this);
+        this.equipo2 = new Equipo(this);
     }
 
     public int getId() {
@@ -30,12 +36,8 @@ public class Partido {
         return fechaHora;
     }
 
-    public String getNombreCancha() {
-        return nombreCancha;
-    }
-
-    public String getDirCancha() {
-        return dirCancha;
+    public Cancha getCancha() {
+        return this.canchaAsociada;
     }
 
     public EnumTipoPartido getTipo() {
