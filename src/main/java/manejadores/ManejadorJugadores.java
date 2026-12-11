@@ -2,6 +2,7 @@ package manejadores;
 
 import dominio.clases.Jugador;
 import dominio.enums.EnumPosiciones;
+import excepciones.NicknameCortoException;
 import excepciones.NicknameInvalidoException;
 import excepciones.NicknameRepetidoException;
 
@@ -29,7 +30,7 @@ public class ManejadorJugadores {
 
     private boolean nombreValido(String nickname) {
         String lowerNickname = nickname.toLowerCase();
-        if (lowerNickname.matches("[a-zA-Z0-9]+")) {
+        if (lowerNickname.matches("[a-zA-Z0-9]{3,20}")) {
             return true;
         }
         return false;
@@ -47,9 +48,12 @@ public class ManejadorJugadores {
         return instancia;
     }
 
-    public void altaJugador(String nickname, EnumPosiciones posPreferida) throws NicknameRepetidoException, NicknameInvalidoException {
+    public void altaJugador(String nickname, EnumPosiciones posPreferida) {
         if (existeJugador(nickname)) {
             throw new NicknameRepetidoException("El jugador ya existe en el sistema.");
+        }
+        else if (nickname.length() < 3) {
+            throw new NicknameCortoException("El nickname tiene que tener tres caracteres.");
         }
         else if (!nombreValido(nickname)) {
             throw new NicknameInvalidoException("El nickname tiene caracteres inválidos.");

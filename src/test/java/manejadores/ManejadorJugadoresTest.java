@@ -18,37 +18,37 @@ public class ManejadorJugadoresTest {
     }
 
     @Test
-    void creacionJugadorExitosa() throws NicknameRepetidoException {
+    void creacionJugadorExitosa() {
             manejadorJugadores.altaJugador("Chamber", EnumPosiciones.DELANTERO);
             assertNotNull(manejadorJugadores.getJugador("Chamber"));
     }
 
     @Test
-    void mediaInicializadaCorrectamente() throws NicknameRepetidoException, NicknameInvalidoException {
+    void mediaInicializadaCorrectamente() {
         manejadorJugadores.altaJugador("Chamber", EnumPosiciones.DELANTERO);
         assertEquals(5, manejadorJugadores.getJugador("Chamber").getMedia());
     }
 
     @Test
-    void jugadorRepetido() throws NicknameRepetidoException, NicknameInvalidoException {
+    void jugadorRepetido() {
         manejadorJugadores.altaJugador("Blasko", EnumPosiciones.DEFENSA);
         assertThrows(NicknameRepetidoException.class, () -> manejadorJugadores.altaJugador("Blasko", EnumPosiciones.DEFENSA));
     }
 
     @Test
-    void jugadorConEspaciosNombre() throws NicknameRepetidoException, NicknameInvalidoException {
+    void jugadorConEspaciosNombre() {
         manejadorJugadores.altaJugador("Chamber", EnumPosiciones.DELANTERO);
         assertThrows(NicknameRepetidoException.class, () -> manejadorJugadores.altaJugador(" Chamber", EnumPosiciones.DELANTERO));
     }
 
     @Test
-    void jugadorConMayusOMinus() throws NicknameRepetidoException, NicknameInvalidoException {
+    void jugadorConMayusOMinus() {
         manejadorJugadores.altaJugador("Chamber", EnumPosiciones.DELANTERO);
         assertThrows(NicknameRepetidoException.class, () -> manejadorJugadores.altaJugador("cHamBeR", EnumPosiciones.DELANTERO));
     }
 
     @Test
-    void jugadorConCaracteresInvalidos() throws NicknameRepetidoException, NicknameInvalidoException {
+    void jugadorConCaracteresInvalidos() {
         assertThrows(NicknameInvalidoException.class, () -> manejadorJugadores.altaJugador("_", EnumPosiciones.MEDIOCAMPO));
         assertThrows(NicknameInvalidoException.class, () -> manejadorJugadores.altaJugador(" ch AMBER", EnumPosiciones.DEFENSA));
     }

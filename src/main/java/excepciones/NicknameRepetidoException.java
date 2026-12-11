@@ -1,6 +1,6 @@
 package excepciones;
 
-public class NicknameRepetidoException extends Exception {
+public class NicknameRepetidoException extends RuntimeException {
     public NicknameRepetidoException(String string) {
         super(string);
     }
