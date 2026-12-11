@@ -3,7 +3,8 @@ Se quiere crear una aplicación web para gestionar partidos de fútbol 5/7 entre
 La aplicación tiene jugadores, de los cuales se guarda su nickname (único), posición preferida y media de jugador.
 Inicialmente los jugadores inician con una media de 5 y va del 1 al 10. La media se guarda con toda su precisión y se muestra redondeada a un dígito después de la coma.
 
-También se pueden crear partidos, de los cuales se guarda un id (único), fecha y hora de inicio, la dirección donde se juega y cancha, el tipo de partido (si es de fútbol 5 o de fútbol 7) y si ya se actualizaron las medias de ese partido.
+También se pueden crear partidos, de los cuales se asocia un id único autogenerado por el sistema, fecha y hora de inicio, su cancha asociada, el tipo de partido (si es de fútbol 5 o de fútbol 7) y si ya se actualizaron las medias de ese partido.
+De las canchas se guarda el nombre de la cancha y la dirección.
 Cada partido dura una hora. El estado del partido (pendiente, en curso o finalizado) no se guarda, se calcula a partir de la fecha y hora actual: pendiente antes del inicio, en curso durante la hora de juego y finalizado después.
 
 Cada partido alberga dos equipos y cada equipo alberga 5 o 7 jugadores, dependiendo del tipo de partido.

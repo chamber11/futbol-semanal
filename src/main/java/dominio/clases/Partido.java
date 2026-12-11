@@ -20,15 +20,6 @@ public class Partido {
 
     public Partido(int id, LocalDateTime fechaHora, String nombreCancha,
                    String dirCancha, EnumTipoPartido tipo) {
-        this.id = id;
-        this.fechaHora = fechaHora;
-        this.nombreCancha = nombreCancha;
-        this.dirCancha = dirCancha;
-        this.tipo = tipo;
-        this.mediasActualizadas = false;
-        this.votosPartido = new ArrayList<Voto>();
-        this.equipo1 = new Equipo(this);
-        this.equipo2 = new Equipo(this);
     }
 
     public int getId() {

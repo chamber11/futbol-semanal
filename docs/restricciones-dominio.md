@@ -10,6 +10,7 @@
 - Si el tipo de partido es fútbol 5, el equipo tiene a lo sumo 5 jugadores.
 - Cada partido dura 1 hora.
 - Cada jugador puede anotarse a un partido únicamente si este está en estado 'Pendiente' y quedan cupos libres.
+- Una dirCancha tiene un único partido asociado por fechaHora.
 - Un jugador no puede estar en los dos equipos en el mismo partido.
 - Al cerrar la votación, se actualiza la media de cada jugador que haya recibido votos.
 - Un jugador no puede votarse a sí mismo en el partido que haya jugado.
