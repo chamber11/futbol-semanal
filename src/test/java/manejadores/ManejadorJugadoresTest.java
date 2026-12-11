@@ -6,8 +6,7 @@ import excepciones.NicknameRepetidoException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class ManejadorJugadoresTest {
 
@@ -25,25 +24,31 @@ public class ManejadorJugadoresTest {
     }
 
     @Test
-    void jugadorRepetido() throws NicknameRepetidoException {
+    void mediaInicializadaCorrectamente() throws NicknameRepetidoException, NicknameInvalidoException {
+        manejadorJugadores.altaJugador("Chamber", EnumPosiciones.DELANTERO);
+        assertEquals(5, manejadorJugadores.getJugador("Chamber").getMedia());
+    }
+
+    @Test
+    void jugadorRepetido() throws NicknameRepetidoException, NicknameInvalidoException {
         manejadorJugadores.altaJugador("Blasko", EnumPosiciones.DEFENSA);
         assertThrows(NicknameRepetidoException.class, () -> manejadorJugadores.altaJugador("Blasko", EnumPosiciones.DEFENSA));
     }
 
     @Test
-    void jugadorConEspaciosNombre() throws NicknameRepetidoException {
+    void jugadorConEspaciosNombre() throws NicknameRepetidoException, NicknameInvalidoException {
         manejadorJugadores.altaJugador("Chamber", EnumPosiciones.DELANTERO);
         assertThrows(NicknameRepetidoException.class, () -> manejadorJugadores.altaJugador(" Chamber", EnumPosiciones.DELANTERO));
     }
 
     @Test
-    void jugadorConMayusOMinus() throws NicknameRepetidoException {
+    void jugadorConMayusOMinus() throws NicknameRepetidoException, NicknameInvalidoException {
         manejadorJugadores.altaJugador("Chamber", EnumPosiciones.DELANTERO);
         assertThrows(NicknameRepetidoException.class, () -> manejadorJugadores.altaJugador("cHamBeR", EnumPosiciones.DELANTERO));
     }
 
     @Test
-    void jugadorConCaracteresInvalidos() throws NicknameInvalidoException {
+    void jugadorConCaracteresInvalidos() throws NicknameRepetidoException, NicknameInvalidoException {
         assertThrows(NicknameInvalidoException.class, () -> manejadorJugadores.altaJugador("_", EnumPosiciones.MEDIOCAMPO));
         assertThrows(NicknameInvalidoException.class, () -> manejadorJugadores.altaJugador(" ch AMBER", EnumPosiciones.DEFENSA));
     }
