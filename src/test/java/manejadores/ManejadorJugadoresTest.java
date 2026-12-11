@@ -1,6 +1,7 @@
 package manejadores;
 
 import dominio.enums.EnumPosiciones;
+import excepciones.NicknameInvalidoException;
 import excepciones.NicknameRepetidoException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -39,5 +40,11 @@ public class ManejadorJugadoresTest {
     void jugadorConMayusOMinus() throws NicknameRepetidoException {
         manejadorJugadores.altaJugador("Chamber", EnumPosiciones.DELANTERO);
         assertThrows(NicknameRepetidoException.class, () -> manejadorJugadores.altaJugador("cHamBeR", EnumPosiciones.DELANTERO));
+    }
+
+    @Test
+    void jugadorConCaracteresInvalidos() throws NicknameInvalidoException {
+        assertThrows(NicknameInvalidoException.class, () -> manejadorJugadores.altaJugador("_", EnumPosiciones.MEDIOCAMPO));
+        assertThrows(NicknameInvalidoException.class, () -> manejadorJugadores.altaJugador(" ch AMBER", EnumPosiciones.DEFENSA));
     }
 }
