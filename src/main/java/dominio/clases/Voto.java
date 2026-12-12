@@ -1,5 +1,7 @@
 package dominio.clases;
 
+import excepciones.VotoInvalidoException;
+
 public class Voto {
     private Jugador jugadorVotante;
     private Jugador jugadorVotado;
@@ -7,6 +9,12 @@ public class Voto {
     private int valorVoto;
 
     public Voto(Jugador jugadorVotante, Jugador jugadorVotado, Partido partidoAsociado, int valorVoto) {
+        if (jugadorVotante.equals(jugadorVotado)) {
+            throw new VotoInvalidoException("No te podés votar a vos mismo.");
+        }
+        if (valorVoto < 1 || valorVoto > 10) {
+            throw new VotoInvalidoException("El valor del voto debe estar entre 1 y 10.");
+        }
         this.jugadorVotante = jugadorVotante;
         this.jugadorVotado = jugadorVotado;
         this.partidoAsociado = partidoAsociado;

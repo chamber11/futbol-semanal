@@ -2,6 +2,7 @@ package dominio.clases;
 
 import dominio.enums.EnumEstadoPartido;
 import excepciones.NoAgregaJugadorException;
+import excepciones.VotoInvalidoException;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -16,12 +17,32 @@ public class Partido {
     private Equipo equipo1;
     private Equipo equipo2;
 
-    // TODO
-    private boolean sePuedeRegistrarVoto(Jugador votante) {
-        return false;
+    private boolean estaPartidoEnRangoHorarioParaVotar() {
+        LocalDateTime inicio = fechaHora.plusHours(1);
+        LocalDateTime fin = fechaHora.plusHours(25);
+        LocalDateTime actual = LocalDateTime.now();
+        return actual.isEqual(inicio) || (actual.isAfter(inicio) && actual.isBefore(fin));
     }
 
-    private boolean estaEnAlgunoDeLosDosEquipos(Jugador jugador) {
+    private boolean sePuedeRegistrarVoto(Jugador votante, Jugador votado) {
+        if (!this.getEstado().equals(EnumEstadoPartido.FINALIZADO)) {
+            throw new VotoInvalidoException("El partido debe estar finalizado para empezar a votar");
+        }
+        if (!estaPartidoEnRangoHorarioParaVotar()) {
+            throw new VotoInvalidoException("El tiempo para votar en este partido no empezó o ya terminó.");
+        }
+        if (!algunEquipoTieneAlJugador(votante) || !algunEquipoTieneAlJugador(votado)) {
+            throw new VotoInvalidoException("Para votar, ambos jugadores deben haber jugado el partido.");
+        }
+        for (Voto voto : votosPartido) {
+            if (voto.getJugadorVotante().equals(votante) && voto.getJugadorVotado().equals(votado)) {
+                throw new VotoInvalidoException("Ya votaste a este jugador anteriormente.");
+            }
+        }
+        return true;
+    }
+
+    private boolean algunEquipoTieneAlJugador(Jugador jugador) {
         return this.equipo1.tieneAlJugador(jugador) || this.equipo2.tieneAlJugador(jugador);
     }
 
@@ -72,10 +93,14 @@ public class Partido {
 
     // TODO
     public void registrarVoto(Jugador votante, Jugador votado, int valorVoto) {
+        if (sePuedeRegistrarVoto(votante, votado)) {
+            Voto nuevoVoto = new Voto(votante, votado, this, valorVoto);
+            votosPartido.add(nuevoVoto);
+        }
     }
 
     public void registrarJugadorEnEquipo(Jugador jugador, boolean esEquipo1) {
-        if (estaEnAlgunoDeLosDosEquipos(jugador)) {
+        if (algunEquipoTieneAlJugador(jugador)) {
             throw new NoAgregaJugadorException("El jugador ya pertenece a alguno de los dos equipos");
         }
         if (esEquipo1) {

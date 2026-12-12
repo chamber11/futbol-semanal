@@ -44,6 +44,10 @@ public class Equipo {
         return true;
     }
 
+    public void eliminarJugador(Jugador jugador) {
+        jugadores.remove(jugador);
+    }
+
     public void agregarJugador(Jugador nuevoJugador) {
         if (esPosibleAgregarJugador(nuevoJugador)) {
             jugadores.add(nuevoJugador);
