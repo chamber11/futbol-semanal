@@ -1,7 +1,6 @@
 package manejadores;
 
 import dominio.enums.EnumPosiciones;
-import excepciones.NicknameInvalidoException;
 import excepciones.NicknameRepetidoException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
