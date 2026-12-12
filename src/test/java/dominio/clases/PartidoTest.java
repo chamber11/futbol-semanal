@@ -86,4 +86,28 @@ public class PartidoTest {
         partidoFinalizado.registrarVoto(jugadorTest, jugadorTest1, 1);
         assertThrows(VotoInvalidoException.class, () -> partidoFinalizado.registrarVoto(jugadorTest, jugadorTest1, 1));
     }
+
+    @Test
+    void noRegistraVotoDespuesDeLas24Horas() {
+        Partido partidoViejo = new Partido(6, LocalDateTime.now().minusHours(26), canchaTest1);
+        partidoViejo.getEquipo1().agregarJugadorTESTONLY(jugadorTest);
+        partidoViejo.getEquipo2().agregarJugadorTESTONLY(jugadorTest1);
+        VotoInvalidoException e = assertThrows(VotoInvalidoException.class,
+                () -> partidoViejo.registrarVoto(jugadorTest, jugadorTest1, 7));
+        assertEquals("El tiempo para votar en este partido no empezó o ya terminó.", e.getMessage());
+    }
+
+    @Test
+    void registraVotoValidoDentroDeLaVentana() {
+        partidoFinalizado.getEquipo1().agregarJugadorTESTONLY(jugadorTest);
+        partidoFinalizado.getEquipo2().agregarJugadorTESTONLY(jugadorTest1);
+        assertDoesNotThrow(() -> partidoFinalizado.registrarVoto(jugadorTest, jugadorTest1, 7));
+        assertDoesNotThrow(() -> partidoFinalizado.registrarVoto(jugadorTest1, jugadorTest, 8));
+    }
+
+    @Test
+    void noAgregaJugadorSiYaEstaEnElOtroEquipo() {
+        partidoPendiente.registrarJugadorEnEquipo(jugadorTest, false);
+        assertThrows(NoAgregaJugadorException.class, () -> partidoPendiente.registrarJugadorEnEquipo(jugadorTest, true));
+    }
 }

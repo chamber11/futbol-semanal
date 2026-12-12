@@ -14,13 +14,15 @@ public class ManejadorCanchas {
         canchas = new ArrayList<>();
     }
 
-    private boolean existeCancha(String nombreCancha, String dirCancha) {
+    private Cancha buscarCancha(String nombreCancha, String dirCancha) {
+        String nombreNormalizado = nombreCancha.strip();
+        String dirNormalizada = dirCancha.strip();
         for (Cancha cancha : canchas) {
-            if (nombreCancha.equals(cancha.getNombre()) && dirCancha.equals(cancha.getDireccion())) {
-                return true;
+            if (nombreNormalizado.equalsIgnoreCase(cancha.getNombre()) && dirNormalizada.equalsIgnoreCase(cancha.getDireccion())) {
+                return cancha;
             }
         }
-        return false;
+        return null;
     }
 
     // SOLO PARA TESTING.
@@ -36,8 +38,13 @@ public class ManejadorCanchas {
         return instancia;
     }
 
+    // Devuelve la cancha registrada con ese nombre y dirección, o null si no existe.
+    public Cancha getCancha(String nombreCancha, String dirCancha) {
+        return buscarCancha(nombreCancha, dirCancha);
+    }
+
     public void altaCancha(String nombreCancha, String dirCancha, EnumTipoPartido tipo) {
-        if (existeCancha(nombreCancha, dirCancha)) {
+        if (buscarCancha(nombreCancha, dirCancha) != null) {
             throw new CanchaRepetidaException("Ya existe una cancha con ese nombre y dirección en el sistema.");
         }
         Cancha nuevaCancha = new Cancha(nombreCancha, dirCancha, tipo);

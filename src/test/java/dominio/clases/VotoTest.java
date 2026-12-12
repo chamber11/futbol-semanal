@@ -38,4 +38,10 @@ public class VotoTest {
     void noSePuedeVotarASiMismo() {
         assertThrows(VotoInvalidoException.class, () -> new Voto(jugadorTest, jugadorTest, partidoTest, 4));
     }
+
+    @Test
+    void votosEnLosBordesSonValidos() {
+        assertDoesNotThrow(() -> new Voto(jugadorTest, jugadorTest1, partidoTest, 1));
+        assertDoesNotThrow(() -> new Voto(jugadorTest, jugadorTest1, partidoTest, 10));
+    }
 }

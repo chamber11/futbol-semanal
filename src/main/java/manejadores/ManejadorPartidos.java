@@ -5,19 +5,19 @@ import dominio.clases.Partido;
 import excepciones.PartidoInvalidoException;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 public class ManejadorPartidos {
     private static ManejadorPartidos instancia = null;
     private static int ultimoPartidoId = 1;
-    private List<Partido> partidos;
+    private Map<Integer, Partido> partidos;
     private ManejadorPartidos() {
-        partidos = new ArrayList<>();
+        partidos = new HashMap<>();
     }
 
     private boolean existePartidoCoincidente(LocalDateTime fechaHora, Cancha cancha) {
-        for (Partido partido : partidos) {
+        for (Partido partido : partidos.values()) {
             if (partido.getCancha().equals(cancha) && partido.coincideHorario(fechaHora)) {
                 return true;
             }
@@ -28,6 +28,7 @@ public class ManejadorPartidos {
     // SOLO PARA TESTING.
     static ManejadorPartidos resetManejador() {
         instancia = null;
+        ultimoPartidoId = 1;
         return getInstancia();
     }
 
@@ -42,12 +43,16 @@ public class ManejadorPartidos {
         return partidos.get(id);
     }
 
-    public void altaPartido(LocalDateTime fechaHora, Cancha cancha) {
+    public void altaPartido(LocalDateTime fechaHora, String nombreCancha, String dirCancha) {
+        Cancha cancha = ManejadorCanchas.getInstancia().getCancha(nombreCancha, dirCancha);
+        if (cancha == null) {
+            throw new PartidoInvalidoException("La cancha no está registrada en el sistema.");
+        }
         if (existePartidoCoincidente(fechaHora, cancha)) {
             throw new PartidoInvalidoException("Ya hay un partido en esa cancha y ese horario");
         }
         Partido nuevoPartido = new Partido(ultimoPartidoId, fechaHora, cancha);
-        partidos.addLast(nuevoPartido);
+        partidos.put(ultimoPartidoId, nuevoPartido);
         ++ultimoPartidoId;
     }
 }

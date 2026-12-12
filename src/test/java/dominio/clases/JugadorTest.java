@@ -1,13 +1,10 @@
-package manejadores;
+package dominio.clases;
 
-import dominio.clases.Jugador;
 import dominio.enums.EnumPosiciones;
 import excepciones.NicknameInvalidoException;
-import excepciones.NicknameRepetidoException;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class JugadorTest {
 
@@ -29,5 +26,19 @@ public class JugadorTest {
     void mediaInicializadaCorrectamente() {
         Jugador jugadorTest = new Jugador("Chamber", EnumPosiciones.DELANTERO);
         assertEquals(5, jugadorTest.getMedia());
+    }
+
+    @Test
+    void nicknameEnLosBordesEsValido() {
+        assertDoesNotThrow(() -> new Jugador("abc", EnumPosiciones.DEFENSA));
+        assertDoesNotThrow(() -> new Jugador("abcdefghijabcdefghij", EnumPosiciones.DEFENSA));
+        assertThrows(NicknameInvalidoException.class, () -> new Jugador("abcdefghijabcdefghijk", EnumPosiciones.DEFENSA));
+    }
+
+    @Test
+    void gettersDevuelvenLosDatosDelJugador() {
+        Jugador jugadorTest = new Jugador("Chamber", EnumPosiciones.ARQUERO);
+        assertEquals("Chamber", jugadorTest.getNickname());
+        assertEquals(EnumPosiciones.ARQUERO, jugadorTest.getPosPreferida());
     }
 }

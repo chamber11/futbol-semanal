@@ -12,7 +12,7 @@ public class Equipo {
     private List<Jugador> jugadores;
     private Partido partidoAsociado;
 
-    public Equipo(Partido partidoAsociado) {
+    Equipo(Partido partidoAsociado) {
         this.cantGoles = 0;
         this.jugadores = new ArrayList<Jugador>();
         this.partidoAsociado = partidoAsociado;
@@ -48,11 +48,11 @@ public class Equipo {
         return true;
     }
 
-    public void eliminarJugador(Jugador jugador) {
+    void eliminarJugador(Jugador jugador) {
         jugadores.remove(jugador);
     }
 
-    public void agregarJugador(Jugador nuevoJugador) {
+    void agregarJugador(Jugador nuevoJugador) {
         if (esPosibleAgregarJugador(nuevoJugador)) {
             jugadores.add(nuevoJugador);
         }

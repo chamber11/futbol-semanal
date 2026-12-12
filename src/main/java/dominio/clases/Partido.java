@@ -55,11 +55,11 @@ public class Partido {
                 (finPartidoPropuesto.isAfter(inicioPartidoOriginal) && finPartidoPropuesto.isBefore(finPartidoOriginal));
     }
 
-    public Equipo getEquipo1() {
+    Equipo getEquipo1() {
         return equipo1;
     }
 
-    public Equipo getEquipo2() {
+    Equipo getEquipo2() {
         return equipo2;
     }
 

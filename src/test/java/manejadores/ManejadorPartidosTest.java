@@ -1,6 +1,5 @@
 package manejadores;
 
-import dominio.clases.Cancha;
 import dominio.enums.EnumTipoPartido;
 import excepciones.PartidoInvalidoException;
 import org.junit.jupiter.api.BeforeEach;
@@ -13,27 +12,58 @@ import static org.junit.jupiter.api.Assertions.*;
 public class ManejadorPartidosTest {
 
     private ManejadorPartidos manejadorPartidos;
+    private LocalDateTime fechaHora;
 
     @BeforeEach
     void resetManejador() {
         manejadorPartidos = ManejadorPartidos.resetManejador();
+        ManejadorCanchas manejadorCanchas = ManejadorCanchas.resetManejador();
+        manejadorCanchas.altaCancha("canchaTest1", "dirTest1", EnumTipoPartido.FUTBOL_5);
+        manejadorCanchas.altaCancha("canchaTest2", "dirTest2", EnumTipoPartido.FUTBOL_7);
+        fechaHora = LocalDateTime.now().plusDays(1);
     }
 
     @Test
     void creacionPartidoExitosa() {
-        Cancha canchaTest = new Cancha("canchaTest1", "dirTest1", EnumTipoPartido.FUTBOL_5);
-        manejadorPartidos.altaPartido(LocalDateTime.now(), canchaTest);
-        manejadorPartidos.altaPartido(LocalDateTime.now().plusHours(1), canchaTest);
-        assertNotNull(manejadorPartidos.getPartido(0));
+        manejadorPartidos.altaPartido(fechaHora, "canchaTest1", "dirTest1");
+        manejadorPartidos.altaPartido(fechaHora.plusHours(1), "canchaTest1", "dirTest1");
         assertNotNull(manejadorPartidos.getPartido(1));
+        assertNotNull(manejadorPartidos.getPartido(2));
+    }
+
+    @Test
+    void elPartidoUsaLaCanchaRegistrada() {
+        manejadorPartidos.altaPartido(fechaHora, "canchaTest1", "dirTest1");
+        assertSame(ManejadorCanchas.getInstancia().getCancha("canchaTest1", "dirTest1"),
+                manejadorPartidos.getPartido(1).getCancha());
+    }
+
+    @Test
+    void noCreaPartidoEnCanchaNoRegistrada() {
+        PartidoInvalidoException e = assertThrows(PartidoInvalidoException.class,
+                () -> manejadorPartidos.altaPartido(fechaHora, "canchaInexistente", "dirTest1"));
+        assertEquals("La cancha no está registrada en el sistema.", e.getMessage());
     }
 
     @Test
     void partidosCoincidentesEnMismaCancha() {
-        Cancha canchaTest = new Cancha("canchaTest1", "dirTest1", EnumTipoPartido.FUTBOL_5);
-        LocalDateTime fechaHora = LocalDateTime.now();
-        manejadorPartidos.altaPartido(fechaHora, canchaTest);
-        assertThrows(PartidoInvalidoException.class, () -> manejadorPartidos.altaPartido(fechaHora.plusMinutes(59), canchaTest));
-        assertThrows(PartidoInvalidoException.class, () -> manejadorPartidos.altaPartido(fechaHora.plusMinutes(30), canchaTest));
+        manejadorPartidos.altaPartido(fechaHora, "canchaTest1", "dirTest1");
+        assertThrows(PartidoInvalidoException.class, () -> manejadorPartidos.altaPartido(fechaHora, "canchaTest1", "dirTest1"));
+        assertThrows(PartidoInvalidoException.class, () -> manejadorPartidos.altaPartido(fechaHora.plusMinutes(30), "canchaTest1", "dirTest1"));
+        assertThrows(PartidoInvalidoException.class, () -> manejadorPartidos.altaPartido(fechaHora.plusMinutes(59), "canchaTest1", "dirTest1"));
+        assertThrows(PartidoInvalidoException.class, () -> manejadorPartidos.altaPartido(fechaHora.minusMinutes(30), "canchaTest1", "dirTest1"));
+    }
+
+    @Test
+    void partidosQueSeTocanPeroNoSePisanSePermiten() {
+        manejadorPartidos.altaPartido(fechaHora, "canchaTest1", "dirTest1");
+        assertDoesNotThrow(() -> manejadorPartidos.altaPartido(fechaHora.plusHours(1), "canchaTest1", "dirTest1"));
+        assertDoesNotThrow(() -> manejadorPartidos.altaPartido(fechaHora.minusHours(1), "canchaTest1", "dirTest1"));
+    }
+
+    @Test
+    void mismaHoraEnOtraCanchaSePermite() {
+        manejadorPartidos.altaPartido(fechaHora, "canchaTest1", "dirTest1");
+        assertDoesNotThrow(() -> manejadorPartidos.altaPartido(fechaHora, "canchaTest2", "dirTest2"));
     }
 }
