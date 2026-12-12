@@ -22,8 +22,8 @@ public class ManejadorPartidosTest {
     @Test
     void creacionPartidoExitosa() {
         Cancha canchaTest = new Cancha("canchaTest1", "dirTest1", EnumTipoPartidoCancha.FUTBOL_5);
-        manejadorPartidos.altaPartido(LocalDateTime.now(), canchaTest, EnumTipoPartidoCancha.FUTBOL_5);
-        manejadorPartidos.altaPartido(LocalDateTime.now().plusHours(1), canchaTest, EnumTipoPartidoCancha.FUTBOL_5);
+        manejadorPartidos.altaPartido(LocalDateTime.now(), canchaTest);
+        manejadorPartidos.altaPartido(LocalDateTime.now().plusHours(1), canchaTest);
         assertNotNull(manejadorPartidos.getPartido(0));
         assertNotNull(manejadorPartidos.getPartido(1));
     }
@@ -32,8 +32,8 @@ public class ManejadorPartidosTest {
     void partidosCoincidentesEnMismaCancha() {
         Cancha canchaTest = new Cancha("canchaTest1", "dirTest1", EnumTipoPartidoCancha.FUTBOL_5);
         LocalDateTime fechaHora = LocalDateTime.now();
-        manejadorPartidos.altaPartido(fechaHora, canchaTest, EnumTipoPartidoCancha.FUTBOL_5);
-        assertThrows(PartidoInvalidoException.class, () -> manejadorPartidos.altaPartido(fechaHora.plusMinutes(59), canchaTest, EnumTipoPartidoCancha.FUTBOL_5));
-        assertThrows(PartidoInvalidoException.class, () -> manejadorPartidos.altaPartido(fechaHora.plusMinutes(30), canchaTest, EnumTipoPartidoCancha.FUTBOL_5));
+        manejadorPartidos.altaPartido(fechaHora, canchaTest);
+        assertThrows(PartidoInvalidoException.class, () -> manejadorPartidos.altaPartido(fechaHora.plusMinutes(59), canchaTest));
+        assertThrows(PartidoInvalidoException.class, () -> manejadorPartidos.altaPartido(fechaHora.plusMinutes(30), canchaTest));
     }
 }

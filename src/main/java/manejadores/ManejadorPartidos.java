@@ -43,11 +43,11 @@ public class ManejadorPartidos {
         return partidos.get(id);
     }
 
-    public void altaPartido(LocalDateTime fechaHora, Cancha cancha, EnumTipoPartidoCancha tipo) {
+    public void altaPartido(LocalDateTime fechaHora, Cancha cancha) {
         if (existePartidoCoincidente(fechaHora, cancha)) {
             throw new PartidoInvalidoException("Ya hay un partido en esa cancha y ese horario");
         }
-        Partido nuevoPartido = new Partido(ultimoPartidoId, fechaHora, cancha, tipo);
+        Partido nuevoPartido = new Partido(ultimoPartidoId, fechaHora, cancha);
         partidos.addLast(nuevoPartido);
         ++ultimoPartidoId;
     }

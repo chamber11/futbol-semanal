@@ -21,10 +21,15 @@ public class Partido {
         return this.fechaHora.isEqual(horarioPropuesto) || horarioPropuesto.isBefore(this.fechaHora.plusHours(1));
     }
 
-    public Partido(int id, LocalDateTime fechaHora, Cancha cancha, EnumTipoPartidoCancha tipo) {
-        if (!cancha.getTipo().equals(tipo)) {
-            throw new PartidoInvalidoException("El tipo de partido no es admitido por la cancha.");
-        }
+    public Equipo getEquipo1() {
+        return equipo1;
+    }
+
+    public Equipo getEquipo2() {
+        return equipo2;
+    }
+
+    public Partido(int id, LocalDateTime fechaHora, Cancha cancha) {
         this.id = id;
         this.fechaHora = fechaHora;
         this.canchaAsociada = cancha;
