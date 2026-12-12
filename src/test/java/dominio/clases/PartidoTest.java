@@ -1,7 +1,9 @@
 package dominio.clases;
 
 import dominio.enums.EnumEstadoPartido;
+import dominio.enums.EnumPosiciones;
 import dominio.enums.EnumTipoPartido;
+import excepciones.NoAgregaJugadorException;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDateTime;
@@ -24,5 +26,15 @@ public class PartidoTest {
         assertEquals(EnumEstadoPartido.FINALIZADO, partidoFinalizado1.getEstado());
         Partido partidoFinalizado2 = new Partido(5, fechaHora.minusHours(1).minusMinutes(30), canchaTest1);
         assertEquals(EnumEstadoPartido.FINALIZADO, partidoFinalizado2.getEstado());
+    }
+
+    @Test
+    void noAgregaJugadorSiYaEstaEnAlgunEquipo() {
+        Cancha canchaTest1 = new Cancha("canchaTest1", "dirTest1", EnumTipoPartido.FUTBOL_5);
+        LocalDateTime fechaHora = LocalDateTime.now();
+        Partido partidoTest = new Partido(1, fechaHora.plusHours(1), canchaTest1);
+        Jugador jugadorTest = new Jugador("Lucho", EnumPosiciones.DELANTERO);
+        partidoTest.registrarJugadorEnEquipo(jugadorTest, true);
+        assertThrows(NoAgregaJugadorException.class, () -> partidoTest.registrarJugadorEnEquipo(jugadorTest, false));
     }
 }

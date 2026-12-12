@@ -18,6 +18,10 @@ public class Equipo {
         this.partidoAsociado = partidoAsociado;
     }
 
+    public boolean tieneAlJugador(Jugador jugador) {
+        return jugadores.contains(jugador);
+    }
+
     private boolean esPosibleAgregarJugador(Jugador jugador) {
         EnumTipoPartido tipoPartido = partidoAsociado.getCancha().getTipo();
         boolean estaPendientePartido = partidoAsociado.getEstado().equals(EnumEstadoPartido.PENDIENTE);
@@ -25,7 +29,7 @@ public class Equipo {
             throw new NoAgregaJugadorException("El partido no se encuentra pendiente.");
         }
 
-        if (jugadores.contains(jugador)) {
+        if (tieneAlJugador(jugador)) {
             throw new NoAgregaJugadorException("Ya estás anotado en este equipo.");
         }
 

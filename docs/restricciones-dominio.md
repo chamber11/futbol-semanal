@@ -17,6 +17,7 @@
 - Un jugador solamente puede votar a alguien que haya jugado en su partido.
 - El período de votación dura 24 horas una vez finalizado el partido.
 - No se puede hacer un partido de fútbol 7 en una cancha de fútbol 5 y viceversa.
+- Puede haber dos canchas con el mismo nombre, pero no con la misma dirección.
 
 ## Atributos calculados:
 - media = media * 0.7 + promedioVotosPartido * 0.3

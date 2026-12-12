@@ -1,6 +1,7 @@
 package dominio.clases;
 
 import dominio.enums.EnumEstadoPartido;
+import excepciones.NoAgregaJugadorException;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -14,6 +15,15 @@ public class Partido {
     private List<Voto> votosPartido;
     private Equipo equipo1;
     private Equipo equipo2;
+
+    // TODO
+    private boolean sePuedeRegistrarVoto(Jugador votante) {
+        return false;
+    }
+
+    private boolean estaEnAlgunoDeLosDosEquipos(Jugador jugador) {
+        return this.equipo1.tieneAlJugador(jugador) || this.equipo2.tieneAlJugador(jugador);
+    }
 
     public boolean coincideHorario(LocalDateTime horarioPropuesto) {
         return this.fechaHora.isEqual(horarioPropuesto) || horarioPropuesto.isBefore(this.fechaHora.plusHours(1));
@@ -57,6 +67,22 @@ public class Partido {
         }
         else {
             return EnumEstadoPartido.FINALIZADO;
+        }
+    }
+
+    // TODO
+    public void registrarVoto(Jugador votante, Jugador votado, int valorVoto) {
+    }
+
+    public void registrarJugadorEnEquipo(Jugador jugador, boolean esEquipo1) {
+        if (estaEnAlgunoDeLosDosEquipos(jugador)) {
+            throw new NoAgregaJugadorException("El jugador ya pertenece a alguno de los dos equipos");
+        }
+        if (esEquipo1) {
+            this.equipo1.agregarJugador(jugador);
+        }
+        else {
+            this.equipo2.agregarJugador(jugador);
         }
     }
 }
