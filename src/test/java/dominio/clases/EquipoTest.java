@@ -69,7 +69,7 @@ public class EquipoTest {
         Partido partidoFut5_1 = new Partido(1, LocalDateTime.now(), canchaFut5);
         Partido partidoFut5_2 = new Partido(1, LocalDateTime.now().minusHours(1), canchaFut5);
         Equipo equipo1Fut5_1 = partidoFut5_1.getEquipo1();
-        Equipo equipo1Fut5_2 = partidoFut5_1.getEquipo1();
+        Equipo equipo1Fut5_2 = partidoFut5_2.getEquipo1();
         assertThrows(NoAgregaJugadorException.class, () -> equipo1Fut5_1.agregarJugador(jug1));
         assertThrows(NoAgregaJugadorException.class, () -> equipo1Fut5_2.agregarJugador(jug1));
     }
