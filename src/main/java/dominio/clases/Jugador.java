@@ -32,14 +32,6 @@ public class Jugador {
         }
     }
 
-    public String getNickname() {
-        return this.nickname;
-    }
-
-    public EnumPosiciones getPosPreferida() {
-        return this.posPreferida;
-    }
-
     public float getMedia() {
         return media;
     }

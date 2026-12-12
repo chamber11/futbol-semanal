@@ -34,32 +34,12 @@ public class Partido {
         this.equipo2 = new Equipo(this);
     }
 
-    public int getId() {
-        return id;
-    }
-
-    public LocalDateTime getFechaHora() {
-        return fechaHora;
-    }
-
     public Cancha getCancha() {
         return this.canchaAsociada;
     }
 
     public boolean estanActualizadasLasMedias() {
         return mediasActualizadas;
-    }
-
-    public List<Voto> getVotosPartido() {
-        return List.copyOf(this.votosPartido);
-    }
-
-    public Equipo getEquipo1() {
-        return equipo1;
-    }
-
-    public Equipo getEquipo2() {
-        return equipo2;
     }
 
     public EnumEstadoPartido getEstado() {

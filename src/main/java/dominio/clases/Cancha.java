@@ -41,11 +41,4 @@ public class Cancha {
         return this.tipo;
     }
 
-    public String getNombre() {
-        return nombre;
-    }
-
-    public String getDireccion() {
-        return direccion;
-    }
 }
