@@ -1,8 +1,6 @@
 package dominio.clases;
 
 import dominio.enums.EnumEstadoPartido;
-import dominio.enums.EnumTipoPartidoCancha;
-import excepciones.PartidoInvalidoException;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
