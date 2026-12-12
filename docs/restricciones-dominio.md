@@ -1,6 +1,5 @@
 ## Restricciones unicidad:
 - El nickname en Jugador es único.
-- El id en Partido es único.
 
 ## Restricciones dominio:
 - Voto y media están entre 1 y 10.
@@ -17,6 +16,7 @@
 - Un jugador tiene un único voto por persona en cada partido.
 - Un jugador solamente puede votar a alguien que haya jugado en su partido.
 - El período de votación dura 24 horas una vez finalizado el partido.
+- No se puede hacer un partido de fútbol 7 en una cancha de fútbol 5 y viceversa.
 
 ## Atributos calculados:
 - media = media * 0.7 + promedioVotosPartido * 0.3

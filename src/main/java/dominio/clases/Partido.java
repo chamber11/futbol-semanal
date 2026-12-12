@@ -1,7 +1,8 @@
 package dominio.clases;
 
-import dominio.enums.EnumTipoPartido;
 import dominio.enums.EnumEstadoPartido;
+import dominio.enums.EnumTipoPartidoCancha;
+import excepciones.PartidoInvalidoException;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -11,17 +12,22 @@ public class Partido {
     private int id;
     private LocalDateTime fechaHora;
     private Cancha canchaAsociada;
-    private EnumTipoPartido tipo;
     private boolean mediasActualizadas;
     private List<Voto> votosPartido;
     private Equipo equipo1;
     private Equipo equipo2;
 
-    public Partido(int id, LocalDateTime fechaHora, Cancha cancha, EnumTipoPartido tipo) {
+    public boolean coincideHorario(LocalDateTime horarioPropuesto) {
+        return this.fechaHora.isEqual(horarioPropuesto) || horarioPropuesto.isBefore(this.fechaHora.plusHours(1));
+    }
+
+    public Partido(int id, LocalDateTime fechaHora, Cancha cancha, EnumTipoPartidoCancha tipo) {
+        if (!cancha.getTipo().equals(tipo)) {
+            throw new PartidoInvalidoException("El tipo de partido no es admitido por la cancha.");
+        }
         this.id = id;
         this.fechaHora = fechaHora;
         this.canchaAsociada = cancha;
-        this.tipo = tipo;
         this.mediasActualizadas = false;
         this.votosPartido = new ArrayList<>();
         this.equipo1 = new Equipo(this);
@@ -40,11 +46,7 @@ public class Partido {
         return this.canchaAsociada;
     }
 
-    public EnumTipoPartido getTipo() {
-        return tipo;
-    }
-
-    public boolean isMediasActualizadas() {
+    public boolean estanActualizadasLasMedias() {
         return mediasActualizadas;
     }
 

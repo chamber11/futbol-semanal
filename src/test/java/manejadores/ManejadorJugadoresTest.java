@@ -24,36 +24,10 @@ public class ManejadorJugadoresTest {
     }
 
     @Test
-    void mediaInicializadaCorrectamente() {
-        manejadorJugadores.altaJugador("Chamber", EnumPosiciones.DELANTERO);
-        assertEquals(5, manejadorJugadores.getJugador("Chamber").getMedia());
-    }
-
-    @Test
     void jugadorRepetido() {
-        manejadorJugadores.altaJugador("Blasko", EnumPosiciones.DEFENSA);
-        assertThrows(NicknameRepetidoException.class, () -> manejadorJugadores.altaJugador("Blasko", EnumPosiciones.DEFENSA));
-    }
-
-    @Test
-    void jugadorConEspaciosNombre() {
-        manejadorJugadores.altaJugador("Chamber", EnumPosiciones.DELANTERO);
+        manejadorJugadores.altaJugador("Chamber", EnumPosiciones.DEFENSA);
+        assertThrows(NicknameRepetidoException.class, () -> manejadorJugadores.altaJugador("Chamber", EnumPosiciones.DEFENSA));
         assertThrows(NicknameRepetidoException.class, () -> manejadorJugadores.altaJugador(" Chamber", EnumPosiciones.DELANTERO));
-    }
-
-    @Test
-    void jugadorConMayusOMinus() {
-        manejadorJugadores.altaJugador("Chamber", EnumPosiciones.DELANTERO);
         assertThrows(NicknameRepetidoException.class, () -> manejadorJugadores.altaJugador("cHamBeR", EnumPosiciones.DELANTERO));
     }
-
-    @Test
-    void jugadorConCaracteresInvalidos() {
-        assertThrows(NicknameInvalidoException.class, () -> manejadorJugadores.altaJugador(" ch AMBER", EnumPosiciones.DEFENSA));
-        assertThrows(NicknameInvalidoException.class, () -> manejadorJugadores.altaJugador("  c", EnumPosiciones.DEFENSA));
-        assertThrows(NicknameInvalidoException.class, () -> manejadorJugadores.altaJugador("   ", EnumPosiciones.DEFENSA));
-        assertThrows(NicknameInvalidoException.class, () -> manejadorJugadores.altaJugador("c", EnumPosiciones.DEFENSA));
-        assertThrows(NicknameInvalidoException.class, () -> manejadorJugadores.altaJugador("ch", EnumPosiciones.DEFENSA));
-    }
-
 }

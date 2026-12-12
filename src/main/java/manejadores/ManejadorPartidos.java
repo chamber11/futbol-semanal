@@ -2,18 +2,34 @@ package manejadores;
 
 import dominio.clases.Cancha;
 import dominio.clases.Partido;
-import dominio.enums.EnumTipoPartido;
+import dominio.enums.EnumTipoPartidoCancha;
+import excepciones.PartidoInvalidoException;
 
 import java.time.LocalDateTime;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
 
 public class ManejadorPartidos {
     private static ManejadorPartidos instancia = null;
-    private static int ultimoPartidoId = 0;
-    private Map<Integer, Partido> partidos;
+    private static int ultimoPartidoId = 1;
+    private List<Partido> partidos;
     private ManejadorPartidos() {
-        partidos = new HashMap<>();
+        partidos = new ArrayList<>();
+    }
+
+    private boolean existePartidoCoincidente(LocalDateTime fechaHora, Cancha cancha) {
+        for (Partido partido : partidos) {
+            if (partido.getCancha().equals(cancha) && partido.coincideHorario(fechaHora)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // SOLO PARA TESTING.
+    static ManejadorPartidos resetManejador() {
+        instancia = null;
+        return getInstancia();
     }
 
     public static ManejadorPartidos getInstancia() {
@@ -23,9 +39,16 @@ public class ManejadorPartidos {
         return instancia;
     }
 
-    public void altaPartido(LocalDateTime fechaHora, Cancha cancha, EnumTipoPartido tipo) {
+    public Partido getPartido(int id) {
+        return partidos.get(id);
+    }
+
+    public void altaPartido(LocalDateTime fechaHora, Cancha cancha, EnumTipoPartidoCancha tipo) {
+        if (existePartidoCoincidente(fechaHora, cancha)) {
+            throw new PartidoInvalidoException("Ya hay un partido en esa cancha y ese horario");
+        }
         Partido nuevoPartido = new Partido(ultimoPartidoId, fechaHora, cancha, tipo);
-        partidos.put(ultimoPartidoId, nuevoPartido);
+        partidos.addLast(nuevoPartido);
         ++ultimoPartidoId;
     }
 }
