@@ -1,7 +1,7 @@
 package dominio.clases;
 
 import dominio.enums.EnumPosiciones;
-import dominio.enums.EnumTipoPartidoCancha;
+import dominio.enums.EnumTipoPartido;
 import excepciones.NoAgregaJugadorException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -21,8 +21,8 @@ public class EquipoTest {
 
     @BeforeEach
     void setUp() {
-        canchaFut5 = new Cancha("nombreC1", "dirC1", EnumTipoPartidoCancha.FUTBOL_5);
-        canchaFut7 = new Cancha("nombreC2", "dirC2", EnumTipoPartidoCancha.FUTBOL_7);
+        canchaFut5 = new Cancha("nombreC1", "dirC1", EnumTipoPartido.FUTBOL_5);
+        canchaFut7 = new Cancha("nombreC2", "dirC2", EnumTipoPartido.FUTBOL_7);
         partidoFut5 = new Partido(1, LocalDateTime.now().plusHours(1), canchaFut5);
         partidoFut7 = new Partido(2, LocalDateTime.now().plusHours(1), canchaFut7);
         equipo1Fut5 = partidoFut5.getEquipo1();

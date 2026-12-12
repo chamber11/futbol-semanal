@@ -1,6 +1,6 @@
 package dominio.clases;
 
-import dominio.enums.EnumTipoPartidoCancha;
+import dominio.enums.EnumTipoPartido;
 import excepciones.CanchaInvalidaException;
 import org.junit.jupiter.api.Test;
 
@@ -10,13 +10,13 @@ public class CanchaTest {
 
     @Test
     void valideoDeDatos() {
-        assertThrows(CanchaInvalidaException.class, () -> new Cancha("", "dir1", EnumTipoPartidoCancha.FUTBOL_5));
-        assertThrows(CanchaInvalidaException.class, () -> new Cancha("nom1", "", EnumTipoPartidoCancha.FUTBOL_5));
-        assertThrows(CanchaInvalidaException.class, () -> new Cancha("", "", EnumTipoPartidoCancha.FUTBOL_5));
-        assertThrows(CanchaInvalidaException.class, () -> new Cancha(" ", "dir1", EnumTipoPartidoCancha.FUTBOL_5));
-        assertThrows(CanchaInvalidaException.class, () -> new Cancha("nom1", " ", EnumTipoPartidoCancha.FUTBOL_5));
-        assertThrows(CanchaInvalidaException.class, () -> new Cancha("no", "dir1", EnumTipoPartidoCancha.FUTBOL_5));
-        assertThrows(CanchaInvalidaException.class, () -> new Cancha("nom1", "di", EnumTipoPartidoCancha.FUTBOL_5));
-        assertThrows(CanchaInvalidaException.class, () -> new Cancha("nom1", "didididididididididididididididididididididididi", EnumTipoPartidoCancha.FUTBOL_5));
+        assertThrows(CanchaInvalidaException.class, () -> new Cancha("", "dir1", EnumTipoPartido.FUTBOL_5));
+        assertThrows(CanchaInvalidaException.class, () -> new Cancha("nom1", "", EnumTipoPartido.FUTBOL_5));
+        assertThrows(CanchaInvalidaException.class, () -> new Cancha("", "", EnumTipoPartido.FUTBOL_5));
+        assertThrows(CanchaInvalidaException.class, () -> new Cancha(" ", "dir1", EnumTipoPartido.FUTBOL_5));
+        assertThrows(CanchaInvalidaException.class, () -> new Cancha("nom1", " ", EnumTipoPartido.FUTBOL_5));
+        assertThrows(CanchaInvalidaException.class, () -> new Cancha("no", "dir1", EnumTipoPartido.FUTBOL_5));
+        assertThrows(CanchaInvalidaException.class, () -> new Cancha("nom1", "di", EnumTipoPartido.FUTBOL_5));
+        assertThrows(CanchaInvalidaException.class, () -> new Cancha("nom1", "didididididididididididididididididididididididi", EnumTipoPartido.FUTBOL_5));
     }
 }

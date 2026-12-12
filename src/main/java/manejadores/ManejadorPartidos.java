@@ -2,7 +2,6 @@ package manejadores;
 
 import dominio.clases.Cancha;
 import dominio.clases.Partido;
-import dominio.enums.EnumTipoPartidoCancha;
 import excepciones.PartidoInvalidoException;
 
 import java.time.LocalDateTime;

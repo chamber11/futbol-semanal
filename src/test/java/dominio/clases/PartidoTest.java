@@ -1,8 +1,7 @@
 package dominio.clases;
 
 import dominio.enums.EnumEstadoPartido;
-import dominio.enums.EnumTipoPartidoCancha;
-import excepciones.PartidoInvalidoException;
+import dominio.enums.EnumTipoPartido;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDateTime;
@@ -13,7 +12,7 @@ public class PartidoTest {
 
     @Test
     void estadosPartidoCorrectamenteValidados() {
-        Cancha canchaTest1 = new Cancha("canchaTest1", "dirTest1", EnumTipoPartidoCancha.FUTBOL_5);
+        Cancha canchaTest1 = new Cancha("canchaTest1", "dirTest1", EnumTipoPartido.FUTBOL_5);
         LocalDateTime fechaHora = LocalDateTime.now();
         Partido partidoPendiente = new Partido(1, fechaHora.plusHours(1), canchaTest1);
         assertEquals(EnumEstadoPartido.PENDIENTE, partidoPendiente.getEstado());

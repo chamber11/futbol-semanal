@@ -1,5 +1,5 @@
 package dominio.enums;
 
-public enum EnumTipoPartidoCancha {
+public enum EnumTipoPartido {
     FUTBOL_5, FUTBOL_7
 }

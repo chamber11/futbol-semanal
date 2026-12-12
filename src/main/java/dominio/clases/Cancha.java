@@ -1,12 +1,12 @@
 package dominio.clases;
 
-import dominio.enums.EnumTipoPartidoCancha;
+import dominio.enums.EnumTipoPartido;
 import excepciones.CanchaInvalidaException;
 
 public class Cancha {
     private String nombre;
     private String direccion;
-    private EnumTipoPartidoCancha tipo;
+    private EnumTipoPartido tipo;
 
     private boolean verificarDatosCancha(String nombre, String direccion) {
         if (nombre.isEmpty()) {
@@ -27,7 +27,7 @@ public class Cancha {
         return true;
     }
 
-    public Cancha(String nombre, String direccion, EnumTipoPartidoCancha tipo) {
+    public Cancha(String nombre, String direccion, EnumTipoPartido tipo) {
         String nombreNormalizado = nombre.strip();
         String direccionNormalizada = direccion.strip();
         if (verificarDatosCancha(nombreNormalizado, direccionNormalizada)) {
@@ -37,7 +37,15 @@ public class Cancha {
         }
     }
 
-    public EnumTipoPartidoCancha getTipo() {
+    public String getNombre() {
+        return nombre;
+    }
+
+    public String getDireccion() {
+        return direccion;
+    }
+
+    public EnumTipoPartido getTipo() {
         return this.tipo;
     }
 
