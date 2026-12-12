@@ -47,7 +47,12 @@ public class Partido {
     }
 
     public boolean coincideHorario(LocalDateTime horarioPropuesto) {
-        return this.fechaHora.isEqual(horarioPropuesto) || horarioPropuesto.isBefore(this.fechaHora.plusHours(1));
+        LocalDateTime inicioPartidoOriginal = this.fechaHora;
+        LocalDateTime finPartidoOriginal = this.fechaHora.plusHours(1);
+        LocalDateTime inicioPartidoPropuesto = horarioPropuesto;
+        LocalDateTime finPartidoPropuesto = horarioPropuesto.plusHours(1);
+        return (!inicioPartidoPropuesto.isBefore(inicioPartidoOriginal) && inicioPartidoPropuesto.isBefore(finPartidoOriginal)) ||
+                (finPartidoPropuesto.isAfter(inicioPartidoOriginal) && finPartidoPropuesto.isBefore(finPartidoOriginal));
     }
 
     public Equipo getEquipo1() {
@@ -91,7 +96,6 @@ public class Partido {
         }
     }
 
-    // TODO
     public void registrarVoto(Jugador votante, Jugador votado, int valorVoto) {
         if (sePuedeRegistrarVoto(votante, votado)) {
             Voto nuevoVoto = new Voto(votante, votado, this, valorVoto);

@@ -16,6 +16,7 @@ public class PartidoTest {
 
     Cancha canchaTest1;
     Partido partidoPendiente;
+    Partido partidoFinalizado;
     Jugador jugadorTest;
     Jugador jugadorTest1;
 
@@ -26,6 +27,7 @@ public class PartidoTest {
         jugadorTest = new Jugador("Lucho", EnumPosiciones.DELANTERO);
         jugadorTest1 = new Jugador("Chamber", EnumPosiciones.DELANTERO);
         partidoPendiente = new Partido(1, fechaHora.plusHours(1), canchaTest1);
+        partidoFinalizado = new Partido(2, fechaHora.minusHours(1), canchaTest1);
     }
 
     @Test
@@ -57,23 +59,31 @@ public class PartidoTest {
 
     @Test
     void noRegistraVotoSiNoEstanAmbosEnElPartido() {
-        assertThrows(VotoInvalidoException.class, () -> partidoPendiente.registrarVoto(jugadorTest, jugadorTest1, 3));
-        partidoPendiente.registrarJugadorEnEquipo(jugadorTest, true);
-        assertThrows(VotoInvalidoException.class, () -> partidoPendiente.registrarVoto(jugadorTest, jugadorTest1, 3));
-        partidoPendiente.getEquipo1().eliminarJugador(jugadorTest);
-        partidoPendiente.registrarJugadorEnEquipo(jugadorTest1, false);
-        assertThrows(VotoInvalidoException.class, () -> partidoPendiente.registrarVoto(jugadorTest1, jugadorTest, 3));
+        assertThrows(VotoInvalidoException.class, () -> partidoFinalizado.registrarVoto(jugadorTest, jugadorTest1, 3));
+        partidoFinalizado.getEquipo1().agregarJugadorTESTONLY(jugadorTest);
+        assertThrows(VotoInvalidoException.class, () -> partidoFinalizado.registrarVoto(jugadorTest, jugadorTest1, 3));
+        partidoFinalizado.getEquipo1().eliminarJugador(jugadorTest);
+        partidoFinalizado.getEquipo2().agregarJugadorTESTONLY(jugadorTest1);
+        assertThrows(VotoInvalidoException.class, () -> partidoFinalizado.registrarVoto(jugadorTest1, jugadorTest, 3));
     }
 
-    // TODO
     @Test
-    void noRegistraVotoPasadasLas24Hs() {
-
+    void noRegistraVotoFueraDeHorario() {
+        partidoPendiente.registrarJugadorEnEquipo(jugadorTest, true);
+        partidoPendiente.registrarJugadorEnEquipo(jugadorTest1, false);
+        assertThrows(VotoInvalidoException.class, () -> partidoPendiente.registrarVoto(jugadorTest, jugadorTest1, 1));
+        Partido partidoEnCurso = new Partido(5, LocalDateTime.now().minusMinutes(59), canchaTest1);
+        partidoEnCurso.getEquipo1().agregarJugadorTESTONLY(jugadorTest);
+        partidoEnCurso.getEquipo2().agregarJugadorTESTONLY(jugadorTest1);
+        assertThrows(VotoInvalidoException.class, () -> partidoEnCurso.registrarVoto(jugadorTest, jugadorTest1, 1));
     }
 
     // TODO
     @Test
     void noAdmiteVotosRepetidos() {
-
+        partidoFinalizado.getEquipo1().agregarJugadorTESTONLY(jugadorTest);
+        partidoFinalizado.getEquipo2().agregarJugadorTESTONLY(jugadorTest1);
+        partidoFinalizado.registrarVoto(jugadorTest, jugadorTest1, 1);
+        assertThrows(VotoInvalidoException.class, () -> partidoFinalizado.registrarVoto(jugadorTest, jugadorTest1, 1));
     }
 }

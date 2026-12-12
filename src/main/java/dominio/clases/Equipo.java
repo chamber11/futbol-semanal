@@ -18,6 +18,10 @@ public class Equipo {
         this.partidoAsociado = partidoAsociado;
     }
 
+    void agregarJugadorTESTONLY(Jugador j) {
+        jugadores.add(j);
+    }
+
     public boolean tieneAlJugador(Jugador jugador) {
         return jugadores.contains(jugador);
     }
