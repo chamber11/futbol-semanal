@@ -2,11 +2,14 @@ package dominio.clases;
 
 import dominio.enums.EnumEstadoPartido;
 import excepciones.NoAgregaJugadorException;
+import excepciones.PartidoInvalidoException;
 import excepciones.VotoInvalidoException;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class Partido {
     private int id;
@@ -42,6 +45,14 @@ public class Partido {
         return true;
     }
 
+    public int getId() {
+        return id;
+    }
+
+    public boolean isMediasActualizadas() {
+        return mediasActualizadas;
+    }
+
     private boolean algunEquipoTieneAlJugador(Jugador jugador) {
         return this.equipo1.tieneAlJugador(jugador) || this.equipo2.tieneAlJugador(jugador);
     }
@@ -49,9 +60,8 @@ public class Partido {
     public boolean coincideHorario(LocalDateTime horarioPropuesto) {
         LocalDateTime inicioPartidoOriginal = this.fechaHora;
         LocalDateTime finPartidoOriginal = this.fechaHora.plusHours(1);
-        LocalDateTime inicioPartidoPropuesto = horarioPropuesto;
         LocalDateTime finPartidoPropuesto = horarioPropuesto.plusHours(1);
-        return (!inicioPartidoPropuesto.isBefore(inicioPartidoOriginal) && inicioPartidoPropuesto.isBefore(finPartidoOriginal)) ||
+        return (!horarioPropuesto.isBefore(inicioPartidoOriginal) && horarioPropuesto.isBefore(finPartidoOriginal)) ||
                 (finPartidoPropuesto.isAfter(inicioPartidoOriginal) && finPartidoPropuesto.isBefore(finPartidoOriginal));
     }
 
@@ -77,8 +87,42 @@ public class Partido {
         return this.canchaAsociada;
     }
 
-    public boolean estanActualizadasLasMedias() {
-        return mediasActualizadas;
+    private double obtenerValorPromedioJugadorEnPartido(Jugador jugador, List<Voto> votos) {
+        double res = 0;
+        int cantVotos = 0;
+        for (Voto voto : votos) {
+            if (voto.getJugadorVotado().equals(jugador)) {
+                res += voto.getValorVoto();
+                ++cantVotos;
+            }
+        }
+        return res / cantVotos;
+    }
+
+    private Set<Jugador> obtenerJugadoresVotados() {
+        Set<Jugador> jugadoresVotados = new HashSet<>();
+        for (Voto voto : votosPartido) {
+            jugadoresVotados.add(voto.getJugadorVotado());
+        }
+        return jugadoresVotados;
+    }
+
+    private void actualizarMedias() {
+        Set<Jugador> jugadoresVotados = obtenerJugadoresVotados();
+        for (Jugador jugador : jugadoresVotados) {
+            double prom = obtenerValorPromedioJugadorEnPartido(jugador, votosPartido);
+            jugador.actualizarMedia(prom);
+        }
+    }
+
+    // Recibe la hora actual como parámetro para poder testearlo (en producción se le pasa LocalDateTime.now()).
+    boolean cerrarVotacion(LocalDateTime horaActual) {
+        if (horaActual.isAfter(fechaHora.plusHours(25)) && !isMediasActualizadas()) {
+            actualizarMedias();
+            mediasActualizadas = true;
+            return true;
+        }
+        return false;
     }
 
     public EnumEstadoPartido getEstado() {
@@ -113,5 +157,24 @@ public class Partido {
         else {
             this.equipo2.agregarJugador(jugador);
         }
+    }
+
+    public void registrarResultado(int golesEquipo1, int golesEquipo2) {
+        if (!this.getEstado().equals(EnumEstadoPartido.FINALIZADO)) {
+            throw new PartidoInvalidoException("Solo se puede cargar el resultado de un partido finalizado.");
+        }
+        if (golesEquipo1 < 0 || golesEquipo2 < 0) {
+            throw new PartidoInvalidoException("La cantidad de goles no puede ser negativa.");
+        }
+        this.equipo1.setCantGoles(golesEquipo1);
+        this.equipo2.setCantGoles(golesEquipo2);
+    }
+
+    public int getGolesEquipo1() {
+        return this.equipo1.getCantGoles();
+    }
+
+    public int getGolesEquipo2() {
+        return this.equipo2.getCantGoles();
     }
 }

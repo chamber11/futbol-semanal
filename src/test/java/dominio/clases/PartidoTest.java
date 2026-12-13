@@ -4,6 +4,7 @@ import dominio.enums.EnumEstadoPartido;
 import dominio.enums.EnumPosiciones;
 import dominio.enums.EnumTipoPartido;
 import excepciones.NoAgregaJugadorException;
+import excepciones.PartidoInvalidoException;
 import excepciones.VotoInvalidoException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -19,13 +20,16 @@ public class PartidoTest {
     Partido partidoFinalizado;
     Jugador jugadorTest;
     Jugador jugadorTest1;
+    Jugador jugadorTest2;
+    LocalDateTime fechaHora;
 
     @BeforeEach
     void setUp() {
-        LocalDateTime fechaHora = LocalDateTime.now();
+        fechaHora = LocalDateTime.now();
         canchaTest1 = new Cancha("nom1", "dir1", EnumTipoPartido.FUTBOL_5);
         jugadorTest = new Jugador("Lucho", EnumPosiciones.DELANTERO);
         jugadorTest1 = new Jugador("Chamber", EnumPosiciones.DELANTERO);
+        jugadorTest2 = new Jugador("Pepe", EnumPosiciones.ARQUERO);
         partidoPendiente = new Partido(1, fechaHora.plusHours(1), canchaTest1);
         partidoFinalizado = new Partido(2, fechaHora.minusHours(1), canchaTest1);
     }
@@ -109,5 +113,77 @@ public class PartidoTest {
     void noAgregaJugadorSiYaEstaEnElOtroEquipo() {
         partidoPendiente.registrarJugadorEnEquipo(jugadorTest, false);
         assertThrows(NoAgregaJugadorException.class, () -> partidoPendiente.registrarJugadorEnEquipo(jugadorTest, true));
+    }
+
+    // ---------- Medias ----------
+
+    // Deja a los tres jugadores en el partido finalizado y le registra a jugadorTest los votos 7 y 8.
+    private void prepararVotacion() {
+        partidoFinalizado.getEquipo1().agregarJugadorTESTONLY(jugadorTest);
+        partidoFinalizado.getEquipo2().agregarJugadorTESTONLY(jugadorTest1);
+        partidoFinalizado.getEquipo2().agregarJugadorTESTONLY(jugadorTest2);
+        partidoFinalizado.registrarVoto(jugadorTest1, jugadorTest, 7);
+        partidoFinalizado.registrarVoto(jugadorTest2, jugadorTest, 8);
+    }
+
+    // partidoFinalizado empezó en fechaHora - 1h, así que la votación cierra en fechaHora + 24h.
+    private LocalDateTime despuesDelCierre() {
+        return fechaHora.plusHours(24).plusMinutes(1);
+    }
+
+    @Test
+    void actualizaLaMediaConElPromedioDeLosVotos() {
+        prepararVotacion();
+        assertTrue(partidoFinalizado.cerrarVotacion(despuesDelCierre()));
+        // promedio = 7.5 -> 5 * 0.7 + 7.5 * 0.3 = 5.75
+        assertEquals(5.75, jugadorTest.getMedia(), 0.0001);
+        assertTrue(partidoFinalizado.isMediasActualizadas());
+    }
+
+    @Test
+    void jugadorSinVotosNoCambiaSuMedia() {
+        prepararVotacion();
+        partidoFinalizado.cerrarVotacion(despuesDelCierre());
+        assertEquals(5, jugadorTest1.getMedia(), 0.0001);
+        assertEquals(5, jugadorTest2.getMedia(), 0.0001);
+    }
+
+    @Test
+    void noCierraLaVotacionAntesDeTiempo() {
+        prepararVotacion();
+        assertFalse(partidoFinalizado.cerrarVotacion(fechaHora.plusHours(23)));
+        assertEquals(5, jugadorTest.getMedia(), 0.0001);
+        assertFalse(partidoFinalizado.isMediasActualizadas());
+    }
+
+    @Test
+    void noAplicaLasMediasDosVeces() {
+        prepararVotacion();
+        assertTrue(partidoFinalizado.cerrarVotacion(despuesDelCierre()));
+        assertFalse(partidoFinalizado.cerrarVotacion(despuesDelCierre().plusHours(1)));
+        assertEquals(5.75, jugadorTest.getMedia(), 0.0001);
+    }
+
+    // ---------- Resultado ----------
+
+    @Test
+    void registraResultadoDePartidoFinalizado() {
+        partidoFinalizado.registrarResultado(3, 2);
+        assertEquals(3, partidoFinalizado.getGolesEquipo1());
+        assertEquals(2, partidoFinalizado.getGolesEquipo2());
+    }
+
+    @Test
+    void noRegistraResultadoSiElPartidoNoFinalizo() {
+        PartidoInvalidoException e = assertThrows(PartidoInvalidoException.class,
+                () -> partidoPendiente.registrarResultado(1, 0));
+        assertEquals("Solo se puede cargar el resultado de un partido finalizado.", e.getMessage());
+    }
+
+    @Test
+    void noRegistraGolesNegativos() {
+        assertThrows(PartidoInvalidoException.class, () -> partidoFinalizado.registrarResultado(-1, 0));
+        assertThrows(PartidoInvalidoException.class, () -> partidoFinalizado.registrarResultado(0, -1));
+        assertDoesNotThrow(() -> partidoFinalizado.registrarResultado(0, 0));
     }
 }

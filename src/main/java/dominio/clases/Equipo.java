@@ -26,6 +26,14 @@ public class Equipo {
         return jugadores.contains(jugador);
     }
 
+    void setCantGoles(int cantGoles) {
+        this.cantGoles = cantGoles;
+    }
+
+    int getCantGoles() {
+        return cantGoles;
+    }
+
     private boolean esPosibleAgregarJugador(Jugador jugador) {
         EnumTipoPartido tipoPartido = partidoAsociado.getCancha().getTipo();
         boolean estaPendientePartido = partidoAsociado.getEstado().equals(EnumEstadoPartido.PENDIENTE);

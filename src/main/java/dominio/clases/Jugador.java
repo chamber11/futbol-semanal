@@ -6,11 +6,15 @@ import excepciones.NicknameInvalidoException;
 public class Jugador {
     private String nickname;
     private EnumPosiciones posPreferida;
-    private float media;
+    private double media;
 
     private boolean nicknameValido(String nickname) {
         String lowerNickname = nickname.toLowerCase();
         return lowerNickname.matches("[a-zA-Z0-9]{3,20}");
+    }
+
+    void actualizarMedia(double valor) {
+        media = media * 0.7 + valor * 0.3;
     }
 
     public Jugador(String nickname, EnumPosiciones posPreferida) throws NicknameInvalidoException {
@@ -40,7 +44,7 @@ public class Jugador {
         return posPreferida;
     }
 
-    public float getMedia() {
+    public double getMedia() {
         return media;
     }
 
