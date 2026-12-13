@@ -6,7 +6,7 @@
 
     <groupId>futbol-semanal-chamber</groupId>
     <artifactId>futbol-semanal</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>V1</version>
 
     <properties>
         <maven.compiler.source>25</maven.compiler.source>
@@ -18,7 +18,7 @@
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
-            <version>6.2.0-M1</version>
+            <scope>test</scope>
         </dependency>
     </dependencies>
 

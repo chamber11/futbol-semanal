@@ -21,30 +21,29 @@ public class PartidoTest {
     Jugador jugadorTest;
     Jugador jugadorTest1;
     Jugador jugadorTest2;
-    LocalDateTime fechaHora;
+    LocalDateTime ahora;
 
     @BeforeEach
     void setUp() {
-        fechaHora = LocalDateTime.now();
+        ahora = LocalDateTime.now();
         canchaTest1 = new Cancha("nom1", "dir1", EnumTipoPartido.FUTBOL_5);
         jugadorTest = new Jugador("Lucho", EnumPosiciones.DELANTERO);
         jugadorTest1 = new Jugador("Chamber", EnumPosiciones.DELANTERO);
         jugadorTest2 = new Jugador("Pepe", EnumPosiciones.ARQUERO);
-        partidoPendiente = new Partido(1, fechaHora.plusHours(1), canchaTest1);
-        partidoFinalizado = new Partido(2, fechaHora.minusHours(1), canchaTest1);
+        partidoPendiente = new Partido(1, ahora.plusHours(1), canchaTest1);
+        partidoFinalizado = new Partido(2, ahora.minusHours(1), canchaTest1);
     }
 
     @Test
     void estadosPartidoCorrectamenteValidados() {
-        LocalDateTime fechaHora = LocalDateTime.now();
         assertEquals(EnumEstadoPartido.PENDIENTE, partidoPendiente.getEstado());
-        Partido partidoEnCurso1 = new Partido(2, fechaHora, canchaTest1);
+        Partido partidoEnCurso1 = new Partido(2, ahora, canchaTest1);
         assertEquals(EnumEstadoPartido.EN_CURSO, partidoEnCurso1.getEstado());
-        Partido partidoEnCurso2 = new Partido(3, fechaHora.minusMinutes(30), canchaTest1);
+        Partido partidoEnCurso2 = new Partido(3, ahora.minusMinutes(30), canchaTest1);
         assertEquals(EnumEstadoPartido.EN_CURSO, partidoEnCurso2.getEstado());
-        Partido partidoFinalizado1 = new Partido(4, fechaHora.minusHours(1), canchaTest1);
+        Partido partidoFinalizado1 = new Partido(4, ahora.minusHours(1), canchaTest1);
         assertEquals(EnumEstadoPartido.FINALIZADO, partidoFinalizado1.getEstado());
-        Partido partidoFinalizado2 = new Partido(5, fechaHora.minusHours(1).minusMinutes(30), canchaTest1);
+        Partido partidoFinalizado2 = new Partido(5, ahora.minusHours(1).minusMinutes(30), canchaTest1);
         assertEquals(EnumEstadoPartido.FINALIZADO, partidoFinalizado2.getEstado());
     }
 
@@ -82,7 +81,6 @@ public class PartidoTest {
         assertThrows(VotoInvalidoException.class, () -> partidoEnCurso.registrarVoto(jugadorTest, jugadorTest1, 1));
     }
 
-    // TODO
     @Test
     void noAdmiteVotosRepetidos() {
         partidoFinalizado.getEquipo1().agregarJugadorTESTONLY(jugadorTest);
@@ -115,9 +113,6 @@ public class PartidoTest {
         assertThrows(NoAgregaJugadorException.class, () -> partidoPendiente.registrarJugadorEnEquipo(jugadorTest, true));
     }
 
-    // ---------- Medias ----------
-
-    // Deja a los tres jugadores en el partido finalizado y le registra a jugadorTest los votos 7 y 8.
     private void prepararVotacion() {
         partidoFinalizado.getEquipo1().agregarJugadorTESTONLY(jugadorTest);
         partidoFinalizado.getEquipo2().agregarJugadorTESTONLY(jugadorTest1);
@@ -126,9 +121,9 @@ public class PartidoTest {
         partidoFinalizado.registrarVoto(jugadorTest2, jugadorTest, 8);
     }
 
-    // partidoFinalizado empezó en fechaHora - 1h, así que la votación cierra en fechaHora + 24h.
+    // partidoFinalizado empezó en (ahora - 1h). La votación cierra 25 h después del inicio: ahora + 24h.
     private LocalDateTime despuesDelCierre() {
-        return fechaHora.plusHours(24).plusMinutes(1);
+        return ahora.plusHours(24).plusMinutes(1);
     }
 
     @Test
@@ -151,7 +146,7 @@ public class PartidoTest {
     @Test
     void noCierraLaVotacionAntesDeTiempo() {
         prepararVotacion();
-        assertFalse(partidoFinalizado.cerrarVotacion(fechaHora.plusHours(23)));
+        assertFalse(partidoFinalizado.cerrarVotacion(ahora.plusHours(23)));
         assertEquals(5, jugadorTest.getMedia(), 0.0001);
         assertFalse(partidoFinalizado.isMediasActualizadas());
     }
