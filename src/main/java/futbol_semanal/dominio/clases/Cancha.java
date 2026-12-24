@@ -12,6 +12,9 @@ public class Cancha {
         if (nombre.isEmpty()) {
             throw new CanchaInvalidaException("El nombre de la cancha no puede estar vacío.");
         }
+        if (nombre.length() > 30) {
+            throw new CanchaInvalidaException("El nombre de la cancha es muy largo.");
+        }
         if (direccion.isEmpty()) {
             throw new CanchaInvalidaException("La dirección de la cancha no puede estar vacía");
         }
