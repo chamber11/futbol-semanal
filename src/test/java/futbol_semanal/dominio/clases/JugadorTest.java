@@ -1,4 +1,4 @@
-package dominio.clases;
+package futbol_semanal.dominio.clases;
 
 import futbol_semanal.dominio.clases.Jugador;
 import futbol_semanal.dominio.enums.EnumPosiciones;

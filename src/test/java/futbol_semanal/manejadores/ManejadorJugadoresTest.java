@@ -1,4 +1,4 @@
-package manejadores;
+package futbol_semanal.manejadores;
 
 import futbol_semanal.dominio.enums.EnumPosiciones;
 import futbol_semanal.excepciones.NicknameRepetidoException;
