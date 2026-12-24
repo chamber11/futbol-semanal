@@ -2,11 +2,23 @@ package futbol_semanal.dominio.clases;
 
 import futbol_semanal.dominio.enums.EnumPosiciones;
 import futbol_semanal.excepciones.NicknameInvalidoException;
+import jakarta.persistence.*;
 
+@Entity
+@Table(name = "jugadores")
 public class Jugador {
+    @Id
+    @Column(name = "nickname")
     private String nickname;
+
+    @Column(name = "pos_preferida")
+    @Enumerated(EnumType.STRING)
     private EnumPosiciones posPreferida;
+
+    @Column(name = "media")
     private double media;
+
+    protected Jugador() {}
 
     private boolean nicknameValido(String nickname) {
         String lowerNickname = nickname.toLowerCase();
