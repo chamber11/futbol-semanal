@@ -1,7 +1,7 @@
-package dominio.clases;
+package futbol_semanal.dominio.clases;
 
-import dominio.enums.EnumTipoPartido;
-import excepciones.CanchaInvalidaException;
+import futbol_semanal.dominio.enums.EnumTipoPartido;
+import futbol_semanal.excepciones.CanchaInvalidaException;
 
 public class Cancha {
     private String nombre;

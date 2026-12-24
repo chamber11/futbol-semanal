@@ -1,8 +1,8 @@
-package manejadores;
+package futbol_semanal.manejadores;
 
-import dominio.clases.Cancha;
-import dominio.clases.Partido;
-import excepciones.PartidoInvalidoException;
+import futbol_semanal.dominio.clases.Cancha;
+import futbol_semanal.dominio.clases.Partido;
+import futbol_semanal.excepciones.PartidoInvalidoException;
 
 import java.time.LocalDateTime;
 import java.util.HashMap;

@@ -1,9 +1,9 @@
-package dominio.clases;
+package futbol_semanal.dominio.clases;
 
-import dominio.enums.EnumEstadoPartido;
-import excepciones.NoAgregaJugadorException;
-import excepciones.PartidoInvalidoException;
-import excepciones.VotoInvalidoException;
+import futbol_semanal.dominio.enums.EnumEstadoPartido;
+import futbol_semanal.excepciones.NoAgregaJugadorException;
+import futbol_semanal.excepciones.PartidoInvalidoException;
+import futbol_semanal.excepciones.VotoInvalidoException;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;

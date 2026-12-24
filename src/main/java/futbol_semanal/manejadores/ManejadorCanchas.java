@@ -1,8 +1,8 @@
-package manejadores;
+package futbol_semanal.manejadores;
 
-import dominio.clases.Cancha;
-import dominio.enums.EnumTipoPartido;
-import excepciones.CanchaRepetidaException;
+import futbol_semanal.dominio.clases.Cancha;
+import futbol_semanal.dominio.enums.EnumTipoPartido;
+import futbol_semanal.excepciones.CanchaRepetidaException;
 
 import java.util.ArrayList;
 import java.util.List;

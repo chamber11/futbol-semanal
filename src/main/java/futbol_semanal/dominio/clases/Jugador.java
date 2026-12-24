@@ -1,7 +1,7 @@
-package dominio.clases;
+package futbol_semanal.dominio.clases;
 
-import dominio.enums.EnumPosiciones;
-import excepciones.NicknameInvalidoException;
+import futbol_semanal.dominio.enums.EnumPosiciones;
+import futbol_semanal.excepciones.NicknameInvalidoException;
 
 public class Jugador {
     private String nickname;

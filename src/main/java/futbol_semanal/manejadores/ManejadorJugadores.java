@@ -1,8 +1,8 @@
-package manejadores;
+package futbol_semanal.manejadores;
 
-import dominio.clases.Jugador;
-import dominio.enums.EnumPosiciones;
-import excepciones.NicknameRepetidoException;
+import futbol_semanal.dominio.clases.Jugador;
+import futbol_semanal.dominio.enums.EnumPosiciones;
+import futbol_semanal.excepciones.NicknameRepetidoException;
 
 import java.util.HashMap;
 import java.util.Map;

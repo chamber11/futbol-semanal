@@ -1,7 +1,8 @@
 package dominio.clases;
 
-import dominio.enums.EnumTipoPartido;
-import excepciones.CanchaInvalidaException;
+import futbol_semanal.dominio.clases.Cancha;
+import futbol_semanal.dominio.enums.EnumTipoPartido;
+import futbol_semanal.excepciones.CanchaInvalidaException;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

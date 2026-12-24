@@ -1,7 +1,8 @@
 package manejadores;
 
-import dominio.enums.EnumTipoPartido;
-import excepciones.CanchaRepetidaException;
+import futbol_semanal.dominio.enums.EnumTipoPartido;
+import futbol_semanal.excepciones.CanchaRepetidaException;
+import futbol_semanal.manejadores.ManejadorCanchas;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

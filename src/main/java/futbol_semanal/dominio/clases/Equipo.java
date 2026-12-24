@@ -1,8 +1,8 @@
-package dominio.clases;
+package futbol_semanal.dominio.clases;
 
-import dominio.enums.EnumEstadoPartido;
-import dominio.enums.EnumTipoPartido;
-import excepciones.NoAgregaJugadorException;
+import futbol_semanal.dominio.enums.EnumEstadoPartido;
+import futbol_semanal.dominio.enums.EnumTipoPartido;
+import futbol_semanal.excepciones.NoAgregaJugadorException;
 
 import java.util.ArrayList;
 import java.util.List;

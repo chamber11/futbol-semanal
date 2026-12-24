@@ -1,7 +1,8 @@
 package manejadores;
 
-import dominio.enums.EnumPosiciones;
-import excepciones.NicknameRepetidoException;
+import futbol_semanal.dominio.enums.EnumPosiciones;
+import futbol_semanal.excepciones.NicknameRepetidoException;
+import futbol_semanal.manejadores.ManejadorJugadores;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

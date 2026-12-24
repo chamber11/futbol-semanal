@@ -1,7 +1,8 @@
 package dominio.clases;
 
-import dominio.enums.EnumPosiciones;
-import excepciones.NicknameInvalidoException;
+import futbol_semanal.dominio.clases.Jugador;
+import futbol_semanal.dominio.enums.EnumPosiciones;
+import futbol_semanal.excepciones.NicknameInvalidoException;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

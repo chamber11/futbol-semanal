@@ -1,8 +1,12 @@
 package dominio.clases;
 
-import dominio.enums.EnumPosiciones;
-import dominio.enums.EnumTipoPartido;
-import excepciones.NoAgregaJugadorException;
+import futbol_semanal.dominio.clases.Cancha;
+import futbol_semanal.dominio.clases.Equipo;
+import futbol_semanal.dominio.clases.Jugador;
+import futbol_semanal.dominio.clases.Partido;
+import futbol_semanal.dominio.enums.EnumPosiciones;
+import futbol_semanal.dominio.enums.EnumTipoPartido;
+import futbol_semanal.excepciones.NoAgregaJugadorException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

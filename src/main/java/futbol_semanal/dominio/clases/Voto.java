@@ -1,6 +1,6 @@
-package dominio.clases;
+package futbol_semanal.dominio.clases;
 
-import excepciones.VotoInvalidoException;
+import futbol_semanal.excepciones.VotoInvalidoException;
 
 public class Voto {
     private Jugador jugadorVotante;
