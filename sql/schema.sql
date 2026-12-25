@@ -13,7 +13,7 @@ CREATE TABLE jugadores (
     media DOUBLE PRECISION DEFAULT 5 NOT NULL CHECK ( media BETWEEN 1 AND 10)
 );
 
-CREATE UNIQUE INDEX jugadores_nickname_lower_idx ON jugadores (UPPER(nickname));
+CREATE UNIQUE INDEX jugadores_nickname_upper_idx ON jugadores (UPPER(nickname));
 
 CREATE TABLE canchas (
     nombre VARCHAR(30) NOT NULL,
