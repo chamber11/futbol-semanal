@@ -1,12 +1,12 @@
-package futbol_semanal.repositories;
+package futbol_semanal.persistencia;
 
 import futbol_semanal.dominio.clases.Jugador;
 import futbol_semanal.dominio.enums.EnumPosiciones;
-import futbol_semanal.persistencia.JugadorRepository;
 import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
@@ -52,5 +52,13 @@ public class JugadorRepositoryTest {
         em.clear();
         Jugador actualizado = jugadorRepository.findById("Chamber").get();
         assertEquals(EnumPosiciones.DEFENSA, actualizado.getPosPreferida());
+    }
+
+    @Test
+    void bdNoAdmiteRepetidosMayusMinus() {
+        Jugador nuevoJugador = new Jugador("Chamber", EnumPosiciones.DELANTERO);
+        jugadorRepository.saveAndFlush(nuevoJugador);
+        Jugador jugadorRepetido = new Jugador("ChaMBeR", EnumPosiciones.DEFENSA);
+        assertThrows(DataIntegrityViolationException.class, () -> jugadorRepository.saveAndFlush(jugadorRepetido));
     }
 }
