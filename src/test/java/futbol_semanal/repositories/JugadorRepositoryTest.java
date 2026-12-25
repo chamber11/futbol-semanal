@@ -35,4 +35,22 @@ public class JugadorRepositoryTest {
         assertEquals("Chamber", nuevoJugador.getNickname());
         assertEquals(EnumPosiciones.DELANTERO, nuevoJugador.getPosPreferida());
     }
+
+    @Test
+    void verificacionNoExisteCorrectamente() {
+        Optional<Jugador> jugadorInexistente = jugadorRepository.findById("Pedro");
+        assertTrue(jugadorInexistente.isEmpty());
+        assertFalse(jugadorRepository.existsById("Pedro"));
+    }
+
+    @Test
+    void bdActualizaMismoId() {
+        Jugador nuevoJugador = new Jugador("Chamber", EnumPosiciones.DELANTERO);
+        jugadorRepository.saveAndFlush(nuevoJugador);
+        Jugador jugadorActualizado = new Jugador("Chamber", EnumPosiciones.DEFENSA);
+        jugadorRepository.saveAndFlush(jugadorActualizado);
+        em.clear();
+        Jugador actualizado = jugadorRepository.findById("Chamber").get();
+        assertEquals(EnumPosiciones.DEFENSA, actualizado.getPosPreferida());
+    }
 }
